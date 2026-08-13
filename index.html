@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5" />
+<title>HH Goa 2026 — Builder Pass Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700&family=Baloo+2:wght@600;700;800&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/heic2any/0.0.4/heic2any.min.js"></script>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="topbar"><div class="wrap"><div class="row">
+  <div class="brandmark"><span class="hh">HH GOA</span><span class="yr">2026</span></div>
+  <div class="chips">
+    <span class="chip pink-o">#FRAMEINGOA</span>
+    <span class="chip pink">28–31 OCT 2026</span>
+  </div>
+</div></div></div>
+
+<div class="wrap">
+  <div class="hero">
+    <div class="wordmark">HACKER <span class="goa">गोवा</span> HOUSE</div>
+    <div class="subline">BUILDER&nbsp;PASS&nbsp;GENERATOR&nbsp;·&nbsp;28–31&nbsp;OCT&nbsp;2026&nbsp;·&nbsp;<span class="p">#FRAMEINGOA</span></div>
+  </div>
+
+  <div class="studio">
+    <!-- LIVE PREVIEW -->
+    <div class="stage">
+      <div class="canvas-shell"><canvas id="card" width="1080" height="1350"></canvas></div>
+      <div class="hint" id="hint">DRAG THE PHOTO TO REPOSITION</div>
+      <div class="coords">HACKER HOUSE GOA · 15°29'N 73°49'E</div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="panel">
+      <div class="modes">
+        <button class="mode-btn active" data-mode="id">BUILDER ID</button>
+        <button class="mode-btn" data-mode="pfp">PROFILE FRAME</button>
+      </div>
+
+      <div class="howto" aria-hidden="true">
+        <span class="palm p1"></span><span class="palm p2"></span>
+        <h3>#FRAME IN GOA</h3>
+        <div class="boards">
+          <div class="board y"><span class="num">01</span><div class="txt"><div class="step">UPLOAD</div><div class="desc">Your photo</div></div></div>
+          <div class="board p"><span class="num">02</span><div class="txt"><div class="step">IDENTIFY</div><div class="desc">Enter your details</div></div></div>
+          <div class="board p"><span class="num">03</span><div class="txt"><div class="step">GENERATE</div><div class="desc">Your Builder ID</div></div></div>
+          <div class="board y"><span class="num">04</span><div class="txt"><div class="step">SHARE</div><div class="desc">On X · #FrameInGoa</div></div></div>
+        </div>
+      </div>
+
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose a photo">
+        <div class="big">CHOOSE A PHOTO</div>
+        <div class="sub">JPG · PNG · HEIC · WEBP · any shape works</div>
+      </div>
+      <div class="trust">your photo stays yours — 100% client-side</div>
+      <div class="detected" id="detected"></div>
+      <input type="file" id="file" accept="image/*,.heic,.heif" hidden />
+
+      <div class="zoomrow">
+        <label for="zoom">ZOOM</label>
+        <input type="range" id="zoom" min="100" max="320" value="100" />
+        <button class="reset" id="reset">RESET</button>
+      </div>
+
+      <div class="field"><label for="name">NAME</label><input id="name" placeholder="Your name" maxlength="22" /></div>
+      <div class="two">
+        <div class="field"><label for="role">ROLE</label><input id="role" placeholder="Full stack" maxlength="26" /></div>
+        <div class="field"><label for="handle">X HANDLE</label><input id="handle" placeholder="@yourhandle" maxlength="20" /></div>
+      </div>
+      <div class="field"><label for="stack">STACK — COMMA SEPARATED</label><input id="stack" placeholder="React, Rust, Postgres" maxlength="40" /></div>
+      <div class="field"><label for="building">BUILDING</label><input id="building" placeholder="what are you building?" maxlength="40" /></div>
+      <div class="field"><label for="title">BUILDER TITLE</label>
+        <div class="titlewrap">
+          <input id="title" value="CAFFEINATED BEACHSIDE ORACLE" maxlength="34" />
+          <button class="dice" id="dice" title="Generate a title">⚂</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn dl" id="download">DOWNLOAD</button>
+        <button class="btn sh" id="share">𝕏 SHARE ON X</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer><div class="wrap">HHGOA.COM · 15°29'N 73°49'E · © 2026 HH GOA · #FrameInGoa</div></footer>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
